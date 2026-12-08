@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI-powered campus Lost & Found: report, match, verify and recover belongings.">
+  <title>Lost &amp; Found Detective</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8E%3C/text%3E%3C/svg%3E">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#/dashboard" aria-label="Lost and Found Detective, home">
+      <span aria-hidden="true">🔎</span> Lost &amp; Found <strong>Detective</strong>
+    </a>
+    <nav aria-label="Main" id="main-nav" hidden>
+      <ul>
+        <li><a href="#/dashboard">My dashboard</a></li>
+        <li><a href="#/report/lost">Report lost</a></li>
+        <li><a href="#/report/found">Report found</a></li>
+        <li><a href="#/browse">Browse found items</a></li>
+        <li id="admin-link" hidden><a href="#/admin">Agent console</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions" id="header-actions" hidden>
+      <a href="#/notifications" class="bell" id="bell" aria-label="Notifications">
+        <span aria-hidden="true">🔔</span><span class="badge" id="unread-count" hidden></span>
+      </a>
+      <span class="user-name" id="user-name"></span>
+      <button type="button" class="btn btn-ghost" id="logout-btn">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Announces status changes to screen-reader users -->
+  <div id="live" class="visually-hidden" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="alert" hidden></div>
+
+  <main id="main" tabindex="-1">
+    <p class="loading">Loading…</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Multi-agent workflow: Vision · Intake · Matching · Verification · Notification · Coordinator.
+      Photos are stripped of location metadata; private details never leave the server.</p>
+  </footer>
+</body>
+</html>
