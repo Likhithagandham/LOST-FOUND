@@ -129,6 +129,14 @@ Open **http://localhost:8000**. The API docs are at `/api/docs`.
 
 Optional AI upgrade: `pip install anthropic` and set `ANTHROPIC_API_KEY` (or run `ant auth login`).
 
+## ☁️ Deploy
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Likhithagandham/LOST-FOUND)
+
+`render.yaml` sets up a free web service: it generates a random `SECRET_KEY`, uses secure cookies, has a health check, and seeds the demo accounts on startup. A `Dockerfile` is also included (it runs as a non-root user) for Railway, Fly.io, Cloud Run and similar hosts.
+
+> On Render's free plan the disk is temporary. Reports made by users are cleared when the service restarts or redeploys, and the demo data is seeded again. For lasting data, add a persistent disk and point `DATABASE_PATH` and `UPLOAD_DIR` at it.
+
 ## 🗂 Project structure
 ```
 app/

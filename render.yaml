@@ -1,0 +1,21 @@
+# Render Blueprint — one-click deploy: https://render.com/deploy?repo=https://github.com/Likhithagandham/LOST-FOUND
+services:
+  - type: web
+    name: lost-found-detective
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Seeds demo accounts on boot (idempotent) so judges can sign in immediately.
+    startCommand: python -m scripts.seed_demo && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ADMIN_EMAILS
+        value: desk@campus.edu
+      - key: ANTHROPIC_API_KEY
+        sync: false   # optional — set in the Render dashboard to enable Claude features
